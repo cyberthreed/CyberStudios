@@ -4,7 +4,7 @@
 // studioPages, is plain data and is deployed next to it.
 // Everything the creator types is shown as text (never HTML), links must be https, and images must be
 // https or small data: images. Data arrives already filtered by the server for this viewer.
-import { STUDIO_PAGES } from './studioPages.js?v=11';
+import { STUDIO_PAGES } from './studioPages.js?v=12';
 // ---------- Visual Designer model ----------
 export const DESIGN_WIDTH = 960;
 export const MODULES = ['identity', 'about', 'interests', 'music', 'links', 'friends', 'bulletins', 'guestbook', 'counter', 'poll', 'webring'];
@@ -21,7 +21,7 @@ export const ADAPT_MODES = ['reflow', 'scale', 'scroll'];
 export const blankDesign = () => ({ on: false, height: 900, elements: [], pages: [], homeName: 'Home', adapt: 'reflow' });
 export const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'page';
 export const FONTS = ['Tahoma', 'Verdana', 'Trebuchet MS', 'Georgia', 'Courier New', 'Comic Sans MS', 'Segoe UI', 'Lucida Console', 'Arial'];
-export const PATTERNS = ['elsewhaero', 'none', 'stars', 'hearts', 'grid', 'dots', 'checker', 'stripes', 'sparkles', 'halftone'];
+export const PATTERNS = ['elsewhaero', 'none', 'stars', 'hearts', 'grid', 'dots', 'checker', 'stripes', 'sparkles', 'halftone', 'phosphor', 'steel', 'graveyard'];
 export const INTEREST_LABELS = ['General', 'Music', 'Movies', 'Television', 'Books', 'Games', 'Heroes'];
 export const LAYOUT_DEFAULTS = {
     classic: { bg: '#cfe6ff', panel: '#ffffff', ink: '#16233a', accent: '#ff5fa2', heading: '#3a7bd5', font: 'Verdana', pattern: 'stars' },
@@ -807,6 +807,15 @@ export function renderDesignPage(host, data, actions) {
 // and pages the profile already has with the same name are left alone.
 export const STUDIO_PROFILE = 'cyberthreed';
 export const STUDIO_PAGE_PICTURES = 'https://cyberthreed.github.io/CyberStudios/elsewhere/studio-pages/';
+// Each studio page brings its own background and top-bar colors, matched to that page's design.
+const STUDIO_SKINS = {
+    home: { bg: '#050605', pattern: 'steel', accent: '#6ff0f2', ink: '#d8e8d0', rail: 'steel' },
+    cover: { bg: '#050605', pattern: 'steel', accent: '#6ff0f2', ink: '#d8e8d0', rail: 'steel' },
+    bubblegum: { bg: '#12060c', pattern: 'halftone', accent: '#ff2d8a', ink: '#ffe6f1', rail: 'pink' },
+    'issue-one': { bg: '#1a0a14', pattern: 'halftone', accent: '#ff2e93', ink: '#f6efe2', rail: 'pink' },
+    transmit: { bg: '#020502', pattern: 'phosphor', accent: '#9df07a', ink: '#d9ffcc', rail: 'phosphor' },
+    shrine: { bg: '#050505', pattern: 'graveyard', accent: '#ff6a7f', ink: '#c8ffe0', rail: 'graveyard' },
+};
 export function withStudioPages(data, page = 'home') {
     if (data.status !== 'ok' || String(data.handle || '').toLowerCase() !== STUDIO_PROFILE)
         return data;
@@ -845,14 +854,19 @@ export function withStudioPages(data, page = 'home') {
             pages.push({ id: 'studio-' + pg.slug, name: pg.name, slug: pg.slug, hidden: false, height: pg.height, elements: [codeElement(pg)] });
     const studioDesign = { ...design, on: true, adapt: 'scale', homeName: cover.name, height: cover.height,
         elements: [...design.elements.filter(e => e.global), codeElement(cover)], pages };
-    // Behind the Issue One magazine only: near-black plum with a pink halftone, to match the Bubblegum Bloodbath issue.
-    const theme = page === 'issue-one' ? { ...doc.theme, bg: '#1a0a14', pattern: 'halftone', accent: '#ff2e93', ink: '#f6efe2' } : doc.theme;
-    return { ...data, doc: { ...doc, theme, assets, design: studioDesign } };
+    // Pages Cyber made keep the profile's own look; the studio pages wear their own colors.
+    const skin = STUDIO_SKINS[page];
+    const theme = skin ? { ...doc.theme, bg: skin.bg, pattern: skin.pattern, accent: skin.accent, ink: skin.ink } : doc.theme;
+    return { ...data, studioSkin: skin?.rail, doc: { ...doc, theme, assets, design: studioDesign } };
 }
 export function renderProfile(host, data, actions) {
     data = withStudioPages(data, actions.page);
     host.replaceChildren();
     host.classList.add('ep-host');
+    if (data.studioSkin)
+        host.dataset.studioSkin = data.studioSkin;
+    else
+        delete host.dataset.studioSkin;
     if (data.status === 'missing') {
         host.append(h('div', { class: 'ep-state' }, h('h1', {}, 'Profile not found'), h('p', {}, 'This profile doesn’t exist or isn’t available.')));
         return;
