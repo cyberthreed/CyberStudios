@@ -4,7 +4,7 @@
 // studioPages, is plain data and is deployed next to it.
 // Everything the creator types is shown as text (never HTML), links must be https, and images must be
 // https or small data: images. Data arrives already filtered by the server for this viewer.
-import { STUDIO_PAGES } from './studioPages.js?v=10';
+import { STUDIO_PAGES } from './studioPages.js?v=11';
 // ---------- Visual Designer model ----------
 export const DESIGN_WIDTH = 960;
 export const MODULES = ['identity', 'about', 'interests', 'music', 'links', 'friends', 'bulletins', 'guestbook', 'counter', 'poll', 'webring'];
@@ -21,7 +21,7 @@ export const ADAPT_MODES = ['reflow', 'scale', 'scroll'];
 export const blankDesign = () => ({ on: false, height: 900, elements: [], pages: [], homeName: 'Home', adapt: 'reflow' });
 export const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'page';
 export const FONTS = ['Tahoma', 'Verdana', 'Trebuchet MS', 'Georgia', 'Courier New', 'Comic Sans MS', 'Segoe UI', 'Lucida Console', 'Arial'];
-export const PATTERNS = ['elsewhaero', 'none', 'stars', 'hearts', 'grid', 'dots', 'checker', 'stripes', 'sparkles'];
+export const PATTERNS = ['elsewhaero', 'none', 'stars', 'hearts', 'grid', 'dots', 'checker', 'stripes', 'sparkles', 'halftone'];
 export const INTEREST_LABELS = ['General', 'Music', 'Movies', 'Television', 'Books', 'Games', 'Heroes'];
 export const LAYOUT_DEFAULTS = {
     classic: { bg: '#cfe6ff', panel: '#ffffff', ink: '#16233a', accent: '#ff5fa2', heading: '#3a7bd5', font: 'Verdana', pattern: 'stars' },
@@ -807,7 +807,7 @@ export function renderDesignPage(host, data, actions) {
 // and pages the profile already has with the same name are left alone.
 export const STUDIO_PROFILE = 'cyberthreed';
 export const STUDIO_PAGE_PICTURES = 'https://cyberthreed.github.io/CyberStudios/elsewhere/studio-pages/';
-export function withStudioPages(data) {
+export function withStudioPages(data, page = 'home') {
     if (data.status !== 'ok' || String(data.handle || '').toLowerCase() !== STUDIO_PROFILE)
         return data;
     const doc = normalizeDoc(data.doc);
@@ -845,10 +845,12 @@ export function withStudioPages(data) {
             pages.push({ id: 'studio-' + pg.slug, name: pg.name, slug: pg.slug, hidden: false, height: pg.height, elements: [codeElement(pg)] });
     const studioDesign = { ...design, on: true, adapt: 'scale', homeName: cover.name, height: cover.height,
         elements: [...design.elements.filter(e => e.global), codeElement(cover)], pages };
-    return { ...data, doc: { ...doc, assets, design: studioDesign } };
+    // Behind the Issue One magazine only: near-black plum with a pink halftone, to match the Bubblegum Bloodbath issue.
+    const theme = page === 'issue-one' ? { ...doc.theme, bg: '#1a0a14', pattern: 'halftone', accent: '#ff2e93', ink: '#f6efe2' } : doc.theme;
+    return { ...data, doc: { ...doc, theme, assets, design: studioDesign } };
 }
 export function renderProfile(host, data, actions) {
-    data = withStudioPages(data);
+    data = withStudioPages(data, actions.page);
     host.replaceChildren();
     host.classList.add('ep-host');
     if (data.status === 'missing') {

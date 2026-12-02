@@ -17,6 +17,7 @@
 .ep-pattern-stars { background-image: radial-gradient(circle at 20% 30%, #ffffffaa 0 1.5px, transparent 2px), radial-gradient(circle at 70% 60%, #ffffff88 0 1px, transparent 1.5px), radial-gradient(circle at 45% 85%, #ffffff99 0 1.2px, transparent 1.8px); background-size: 90px 90px, 130px 130px, 70px 70px; }
 .ep-pattern-hearts { background-image: radial-gradient(circle at 30% 30%, #ffffff55 0 4px, transparent 4.5px), radial-gradient(circle at 70% 30%, #ffffff55 0 4px, transparent 4.5px); background-size: 40px 40px; }
 .ep-pattern-grid { background-image: linear-gradient(#ffffff40 1px, transparent 1px), linear-gradient(90deg, #ffffff40 1px, transparent 1px); background-size: 22px 22px; }
+.ep-pattern-halftone { background-image: radial-gradient(circle, #ff2e9340 0 1.4px, transparent 1.8px), radial-gradient(circle at 50% 40%, #3a0d2a, transparent 75%); background-size: 9px 9px, 100% 100%; background-attachment: scroll, fixed; }
 .ep-pattern-dots { background-image: radial-gradient(#ffffff66 1.6px, transparent 2px); background-size: 18px 18px; }
 .ep-pattern-checker { background-image: conic-gradient(#ffffff33 25%, transparent 0 50%, #ffffff33 0 75%, transparent 0); background-size: 32px 32px; }
 .ep-pattern-stripes { background-image: repeating-linear-gradient(45deg, #ffffff30 0 10px, transparent 10px 20px); }
@@ -175,7 +176,7 @@
   .ep-hide-mobile { display: none !important; }
   .ep-el-nav { height: auto; }
 }
-.ep-scale-frame { width: 100%; overflow: hidden; }
+.ep-scale-frame { width: 100%; max-width: 960px; margin: 0 auto; overflow: hidden; }
 .ep-scale-frame > .ep-canvas { transform-origin: 0 0; margin: 0; }
 .ep-start-hidden { display: none; }
 .ep-el[hidden] { display: none !important; }
