@@ -4,7 +4,7 @@
 // studioPages, is plain data and is deployed next to it.
 // Everything the creator types is shown as text (never HTML), links must be https, and images must be
 // https or small data: images. Data arrives already filtered by the server for this viewer.
-import { STUDIO_PAGES } from './studioPages.js?v=13';
+import { STUDIO_PAGES } from './studioPages.js?v=14';
 // ---------- Visual Designer model ----------
 export const DESIGN_WIDTH = 960;
 export const MODULES = ['identity', 'about', 'interests', 'music', 'links', 'friends', 'bulletins', 'guestbook', 'counter', 'poll', 'webring'];
@@ -815,6 +815,12 @@ const STUDIO_SKINS = {
     'issue-one': { bg: '#1a0a14', pattern: 'halftone', accent: '#ff2e93', ink: '#f6efe2', rail: 'pink' },
     transmit: { bg: '#020502', pattern: 'phosphor', accent: '#9df07a', ink: '#d9ffcc', rail: 'phosphor' },
     shrine: { bg: '#050505', pattern: 'graveyard', accent: '#ff6a7f', ink: '#c8ffe0', rail: 'graveyard' },
+    'about-me': { bg: '#b88ea4', pattern: 'none', accent: '#ff5fa8', ink: '#2a0a18', rail: 'pink' },
+    tv: { bg: '#1a0000', pattern: 'none', accent: '#ff2a2a', ink: '#ffe0e0', rail: 'red' },
+    otherworld: { bg: '#0b0906', pattern: 'none', accent: '#c9a46a', ink: '#efe2c8', rail: 'sepia' },
+    diary: { bg: '#120709', pattern: 'none', accent: '#c44a5e', ink: '#f3e4e6', rail: 'burgundy' },
+    scene: { bg: '#000000', pattern: 'none', accent: '#ff2e93', ink: '#f6efe2', rail: 'neon' },
+    leopard: { bg: '#1a0f06', pattern: 'none', accent: '#ff5fa8', ink: '#f6efe2', rail: 'pink' },
 };
 export function withStudioPages(data, page = 'home') {
     if (data.status !== 'ok' || String(data.handle || '').toLowerCase() !== STUDIO_PROFILE)
