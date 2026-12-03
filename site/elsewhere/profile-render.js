@@ -4,7 +4,7 @@
 // studioPages, is plain data and is deployed next to it.
 // Everything the creator types is shown as text (never HTML), links must be https, and images must be
 // https or small data: images. Data arrives already filtered by the server for this viewer.
-import { STUDIO_PAGES } from './studioPages.js?v=16';
+import { STUDIO_PAGES } from './studioPages.js?v=17';
 // ---------- Visual Designer model ----------
 export const DESIGN_WIDTH = 960;
 export const MODULES = ['identity', 'about', 'interests', 'music', 'links', 'friends', 'bulletins', 'guestbook', 'counter', 'poll', 'webring'];
@@ -697,13 +697,21 @@ export function normalizePagePackage(raw) {
 }
 /** The free-form Visual Designer page. Desktop: exact positions on a 960px canvas. Narrow screens: a
  *  readable single column in top-to-bottom order, so a desktop design never makes mobile unusable. */
+/** A page that is one full-width code block (an imported page file, a coded layout) can't be stacked into a
+ *  column on narrow screens without squashing it into a tiny scroll box, so it always scales instead. */
+export function effectiveAdapt(design, elements) {
+    const shown = elements.filter(e => !e.hidden);
+    const wholePage = shown.length === 1 && shown[0].kind === 'code' && shown[0].w >= DESIGN_WIDTH * .9;
+    return wholePage ? 'scale' : design.adapt;
+}
 export function designCanvas(doc, data, actions, editing = false, elementsOverride, heightOverride) {
     const design = doc.design;
     const slug = actions.page || 'home';
     const page = design.pages.find(pg => pg.slug === slug && !pg.hidden);
     const elements = elementsOverride || pageElements(design, slug);
     const bottom = elements.reduce((max, e) => e.hidden ? max : Math.max(max, e.y + e.h), 0);
-    const canvas = h('div', { class: `ep-canvas ep-adapt-${design.adapt}` + (editing ? ' is-editing' : '') });
+    const adapt = effectiveAdapt(design, elements);
+    const canvas = h('div', { class: `ep-canvas ep-adapt-${adapt}` + (editing ? ' is-editing' : '') });
     const height = Math.max(heightOverride ?? (page ? page.height : design.height), bottom + 40);
     canvas.style.height = height + 'px';
     const order = [...elements].sort((a, b) => a.y - b.y || a.x - b.x);
@@ -781,7 +789,7 @@ export function designCanvas(doc, data, actions, editing = false, elementsOverri
                 }
             }
         }
-    if (design.adapt === 'scale' && !editing && typeof ResizeObserver !== 'undefined') {
+    if (adapt === 'scale' && !editing && typeof ResizeObserver !== 'undefined') {
         // Proportional scaling: the whole composition shrinks to fit narrow screens.
         const frame = h('div', { class: 'ep-scale-frame' });
         frame.append(canvas);
