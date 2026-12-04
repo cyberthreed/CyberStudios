@@ -1,5 +1,6 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, protocol, session, net, screen, powerMonitor, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, protocol, session, net, screen, powerMonitor, dialog, Notification } = require('electron');
+const { startUpdates, readyVersion, restartToUpdate } = require('./lib/updater.cjs');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -41,12 +42,12 @@ function persist() {
   store.update({ ...store.state, position: brain.position });
 }
 function workArea() { return screen.getDisplayMatching(pet.getBounds()).workArea; }
-function positionPet(position, area = workArea()) {
+function positionPet(position, area = workArea(), save = true) {
   const p = clampPosition(position, petSize(store.state.settings.scale), area);
   // Keep fractional movement in the model; round only native window coordinates.
   if (p.x !== Math.round(position.x) || p.y !== Math.round(position.y)) brain.position = p;
   else brain.position = { ...position };
-  if (pet.getBounds().x !== p.x || pet.getBounds().y !== p.y) { pet.setPosition(p.x, p.y, false); persist(); }
+  if (pet.getBounds().x !== p.x || pet.getBounds().y !== p.y) { pet.setPosition(p.x, p.y, false); if (save) persist(); }
 }
 function resetPosition() {
   const area = screen.getPrimaryDisplay().workArea, size = petSize(store.state.settings.scale);
@@ -139,6 +140,7 @@ function menuTemplate() {
       click: item => updateSettings({ showPet: item.checked }) },
     { label: 'Bring Byte home', click: resetPosition },
     { type: 'separator' },
+    ...(readyVersion() ? [{ label: `Restart to update Byte (v${readyVersion()}) ✦`, click: restartToUpdate }, { type: 'separator' }] : []),
     { label: 'Quit Byte', click: () => app.quit() }
   ];
 }
@@ -163,6 +165,11 @@ function setupIPC() {
     drag = { cursor: screen.getCursorScreenPoint(), position: { ...brain.position }, moved: false, started: performance.now() };
     brain.target = null; pet.setIgnoreMouseEvents(false); ignored = false;
   });
+  // Sent by the pet window every animation frame during a drag (60-144 fps). The 50 ms loop alone made dragging choppy.
+  ipcMain.on('byte:drag-move', event => {
+    try { trusted(event, 'index'); } catch { return; }
+    if (drag) moveDrag(screen.getCursorScreenPoint());
+  });
   handle('drag-end', 'index', () => {
     if (!drag) return true;
     moveDrag(screen.getCursorScreenPoint());
@@ -178,7 +185,8 @@ function moveDrag(cursor) {
   const target = { x: drag.position.x + dx, y: drag.position.y + dy };
   const size = petSize(store.state.settings.scale);
   const area = screen.getDisplayMatching({ ...target, ...size }).workArea;
-  positionPet(target, area);
+  // Saved once when the drag ends, not on every frame.
+  positionPet(target, area, false);
 }
 function loop() {
   if (!pet || pet.isDestroyed()) return;
@@ -259,6 +267,10 @@ async function start() {
   powerMonitor.on('resume', () => { suspended = false; lastTick = performance.now(); });
   saveTimer = setInterval(() => store.flush(), 5000); saveTimer.unref();
   persist(); loop();
+  startUpdates({ onReady: version => {
+    tray?.setToolTip(`Byte · update v${version} ready, right-click to restart`);
+    if (Notification.isSupported()) new Notification({ title: 'Byte update ready ✦', body: `v${version} installs the next time Byte restarts. Right-click Byte → Restart to update.`, icon: path.join(root, 'assets', 'icon.png') }).show();
+  } });
 }
 if (locked) {
   app.whenReady().then(start).catch(error => { dialog.showErrorBox('Byte could not start', error.message); app.quit(); });

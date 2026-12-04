@@ -1,0 +1,8 @@
+version: 1.0.1
+files:
+  - url: https://github.com/cyberthreed/CyberStudios/releases/download/byte-v1.0.1/Byte-Setup-1.0.1.exe
+    sha512: /2ObLt1Ql6PQ9Fe+iXbtMc/Pa1BS03sF3/B8CabQBvIpAD/M4j/5UXUcQWoqMRurn9/yRp/95O1/itRbe3Qvhg==
+    size: 124007243
+path: https://github.com/cyberthreed/CyberStudios/releases/download/byte-v1.0.1/Byte-Setup-1.0.1.exe
+sha512: /2ObLt1Ql6PQ9Fe+iXbtMc/Pa1BS03sF3/B8CabQBvIpAD/M4j/5UXUcQWoqMRurn9/yRp/95O1/itRbe3Qvhg==
+releaseDate: '2026-12-04T07:41:06.924Z'

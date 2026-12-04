@@ -58,7 +58,7 @@ async function main() {
     });
     assert.equal(senderRejected,true);
     assert.equal(await panel.locator('#art-note').count(),0);
-    assert.equal((await panel.evaluate(()=>window.byte.snapshot())).version,'1.0.0');
+    assert.equal((await panel.evaluate(()=>window.byte.snapshot())).version,require('../package.json').version);
     assert.equal(await panel.locator('#room-view').isVisible(),true);
     assert.equal(await panel.locator('aside.sidebar').count(),0);
     assert.equal(await panel.locator('[role="tabpanel"]:visible').count(),1);

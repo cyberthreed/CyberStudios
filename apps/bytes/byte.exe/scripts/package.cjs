@@ -1,12 +1,37 @@
 'use strict';
-const { packager } = require('@electron/packager');
+// Builds the Windows installer (auto-updating) and a portable ZIP.
+//   dist/Byte-Setup-<version>.exe   install once; later versions update themselves
+//   dist/Byte-<version>-Windows-x64.zip   portable copy (no auto-update)
+//   dist/latest.yml   update feed entry, published to site/updates/byte/ by the release step
+const path = require('node:path');
+const builder = require('electron-builder');
 require('./make-icon.cjs').generateIcon();
-packager({
-  dir: require('node:path').join(__dirname, '..'),
-  name: 'Byte Resident', platform: 'win32', arch: 'x64',
-  out: 'dist', overwrite: true, asar: true, prune: true,
-  executableName: 'Byte',
-  icon: require('node:path').join(__dirname, '..', 'src', 'assets', 'icon.ico'),
-  ignore: [/^\/(tests|scripts|test-results|docs|\.vscode)(\/|$)/, /^\/\.git/],
-  win32metadata: { CompanyName: 'CyberStudios', FileDescription: 'Byte Resident desktop companion', ProductName: 'Byte Resident' }
-}).then(paths => console.log('Portable Windows app:', paths.join('\n'))).catch(error => { console.error(error); process.exitCode = 1; });
+const root = path.join(__dirname, '..');
+builder.build({
+  projectDir: root,
+  win: ['nsis:x64', 'zip:x64'],
+  publish: 'never',
+  config: {
+    appId: 'com.cyberstudios.byte',
+    productName: 'Byte Resident',
+    executableName: 'Byte',
+    copyright: 'CyberStudios',
+    directories: { output: 'dist' },
+    asar: true,
+    npmRebuild: false,
+    files: ['src/**', 'package.json', '!tests/**', '!scripts/**', '!docs/**', '!test-results/**'],
+    win: {
+      icon: 'src/assets/icon.ico',
+      signAndEditExecutable: true,
+      requestedExecutionLevel: 'asInvoker',
+      artifactName: 'Byte-${version}-Windows-${arch}.${ext}',
+    },
+    nsis: {
+      oneClick: true, perMachine: false, allowElevation: false,
+      artifactName: 'Byte-Setup-${version}.${ext}',
+      shortcutName: 'Byte', uninstallDisplayName: 'Byte Resident',
+      deleteAppDataOnUninstall: false,
+    },
+    publish: [{ provider: 'generic', url: 'https://cyberthreed.github.io/CyberStudios/updates/byte/' }],
+  },
+}).then(files => console.log('Built:\n' + files.join('\n'))).catch(error => { console.error(error); process.exitCode = 1; });

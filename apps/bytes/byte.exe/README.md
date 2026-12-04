@@ -4,9 +4,7 @@
 
 **A cozy, interactive desktop companion by CyberStudios.**
 
-`dream in pixels. create without limits.`
-
-`version 1.0.0` · `windows x64` · `electron` · `made with ♡`
+`version 1.0.1` · `windows x64` · `electron` · `made with ♡`
 
 ☁️　🎀　💿　🫧　✧　🐾
 
@@ -32,23 +30,31 @@ You can keep him in his cozy little room or let him explore your desktop while y
 
 ### ♡ ready to adopt?
 
-**Download:** `Byte-v1.0.0-Windows-x64.zip`
+**Download:** `Byte-Setup-1.0.1.exe` *(recommended: updates itself!)*
 
-Find the latest available build in the [CyberStudios Releases](https://github.com/cyberthreed/CyberStudios/releases).
+Find it in the [latest Byte release](https://github.com/cyberthreed/CyberStudios/releases/tag/byte-v1.0.1).
 
 ### ✧ installation
 
-1. Download the Windows x64 ZIP from the release assets.
-2. Extract the ZIP into a normal, writable folder.
-3. Open the extracted folder.
-4. Double-click `Byte.exe`.
-5. Say hello to your newest desktop resident! 🐾
+1. Download **Byte-Setup-1.0.1.exe** from the release assets.
+2. Double-click it. Byte installs just for you (no admin needed) and opens right away.
+3. Say hello to your newest desktop resident! 🐾
+
+### 🫧 automatic updates
+
+Installed Byte keeps himself up to date. Every few hours he quietly checks for a new version, downloads it in the background, and installs it the next time he restarts. When an update is ready you'll get a little notification. Right-click Byte → **Restart to update** to get it right away.
+
+> Already on **v1.0.0** (the ZIP version)? Install **Byte-Setup-1.0.1.exe** once. Your Byte keeps his friendship, care meters, and spot on your screen, and from then on updates arrive by themselves.
+
+### ✧ portable version
+
+Prefer no install? Download `Byte-1.0.1-Windows-x64.zip`, extract it into a normal writable folder, and open `Byte.exe`. The portable version doesn't update itself.
 
 **Please keep all extracted application files together.** Byte needs them to run properly.
 
 The portable Windows build includes Electron, so there's no need to install Node.js or Electron separately.
 
-**A little heads-up:** Byte.exe is currently an unsigned application. Windows may display a security warning. Only download it from the official CyberStudios release, verify its checksum if desired, and make sure you trust the download before running it.
+**A little heads-up:** Byte is currently an unsigned application. Windows may display a security warning. Only download it from the official CyberStudios release, verify its checksum if desired, and make sure you trust the download before running it.
 
 ---
 
@@ -265,6 +271,8 @@ The application does not include telemetry, remote art generation, global keylog
 
 His speech uses predefined local phrases, not a chatbot or online conversation service.
 
+The installed version's only internet use is checking the CyberStudios update feed for new versions of Byte and downloading them. Nothing about you or your Byte is sent.
+
 The Electron application includes security protections such as sandboxing, context isolation, a content security policy, restricted local resource access, permission denial, blocked external navigation and downloads, and validated communication between application components.
 
 Cursor position is used locally for pet movement and hit testing.
@@ -293,15 +301,11 @@ But Byte will always be the original.
 
 ## 💿 about cyberstudios
 
-**CyberStudios** is an independent creative technology studio exploring **game development, artificial intelligence, digital art, interactive experiences, and creative coding**.
+**CyberStudios** is an independent creative technology studio exploring immersive games, adaptive AI gameplay systems, digital art, creative coding, and experimental software.
 
-**`dream in pixels. create without limits.`**
+We believe technology can be expressive, nostalgic, personal, and playful.
 
-*Somewhere between a daydream and a computer screen.*
-
-We believe software can be colorful. Strange. Nostalgic. Unexpected. A little surreal. Technology can feel expressive, personal, and playful, from the worlds we build to the spaces where we create.
-
-The studio is home to adaptive gameplay ideas, experimental software, digital art, custom themes, and nostalgic internet experiences. Cy represents its imagination and creative identity. Byte keeps her company, one tiny nap at a time. ♡
+Our projects range from advanced gameplay frameworks to tiny companions who want nothing more than to nap on your desktop.
 
 **Explore the studio:**
 

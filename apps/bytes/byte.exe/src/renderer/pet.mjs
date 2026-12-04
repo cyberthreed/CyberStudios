@@ -23,6 +23,9 @@ button.addEventListener('pointerdown', event => {
   if (event.button !== 0 || pointer !== null) return;
   pointer = event.pointerId; button.setPointerCapture(pointer);
   startPromise = window.byte.dragStart();
+  // Move with the screen's refresh rate while the button is held.
+  const follow = () => { if (pointer === null) return; window.byte.dragMove(); requestAnimationFrame(follow); };
+  void startPromise.then(() => requestAnimationFrame(follow));
 });
 async function endDrag(petOnClick = false) {
   if (pointer === null || finishing) return;
