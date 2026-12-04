@@ -4,7 +4,7 @@
 
 **A cozy, interactive desktop companion by CyberStudios.**
 
-`version 1.0.1` · `windows x64` · `electron` · `made with ♡`
+`version 1.0.1` · `windows` · `macos` · `electron` · `made with ♡`
 
 ☁️　🎀　💿　🫧　✧　🐾
 
@@ -45,6 +45,14 @@ Find it in the [latest Byte release](https://github.com/cyberthreed/CyberStudios
 Installed Byte keeps himself up to date. Every few hours he quietly checks for a new version, downloads it in the background, and installs it the next time he restarts. When an update is ready you'll get a little notification. Right-click Byte → **Restart to update** to get it right away.
 
 > Already on **v1.0.0** (the ZIP version)? Install **Byte-Setup-1.0.1.exe** once. Your Byte keeps his friendship, care meters, and spot on your screen, and from then on updates arrive by themselves.
+
+### 🍎 on a mac
+
+Download **Byte-1.0.1-mac-arm64.dmg** for Apple Silicon Macs (M1 and newer) or **Byte-1.0.1-mac-x64.dmg** for Intel Macs. Open it and drag Byte into **Applications**.
+
+Byte isn't signed by Apple yet, so the first time you open him, **right-click Byte → Open → Open**. On newer macOS, if that doesn't show up, go to **System Settings → Privacy & Security** and click **Open Anyway**. After that he opens normally.
+
+Mac Byte lets you know when a new version is out (a little notification + "Download Byte vX" in his menu). Grab the new .dmg and drag it into Applications again, and he keeps all his memories.
 
 ### ✧ portable version
 
