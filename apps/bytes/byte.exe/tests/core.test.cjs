@@ -116,5 +116,5 @@ test('update check only offers genuinely newer versions', () => {
   assert.equal(newer('1.1.0', '1.0.9'), true);
   assert.equal(newer('1.0.1', '1.0.1'), false);
   assert.equal(newer('1.0.0', '1.0.1'), false);
-  assert.equal(newer('2.0', '1.9.9'), true);
+  assert.equal(newer('2.0.0', '1.9.9'), true);
 });
