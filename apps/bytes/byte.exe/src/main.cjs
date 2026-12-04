@@ -1,6 +1,6 @@
 'use strict';
 const { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, protocol, session, net, screen, powerMonitor, dialog, Notification } = require('electron');
-const { startUpdates, readyVersion, restartToUpdate } = require('./lib/updater.cjs');
+const { startUpdates, readyVersion, availableVersion, restartToUpdate, openDownload } = require('./lib/updater.cjs');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
@@ -141,6 +141,7 @@ function menuTemplate() {
     { label: 'Bring Byte home', click: resetPosition },
     { type: 'separator' },
     ...(readyVersion() ? [{ label: `Restart to update Byte (v${readyVersion()}) ✦`, click: restartToUpdate }, { type: 'separator' }] : []),
+    ...(availableVersion() ? [{ label: `Download Byte v${availableVersion()} ✦`, click: openDownload }, { type: 'separator' }] : []),
     { label: 'Quit Byte', click: () => app.quit() }
   ];
 }
@@ -270,6 +271,9 @@ async function start() {
   startUpdates({ onReady: version => {
     tray?.setToolTip(`Byte · update v${version} ready, right-click to restart`);
     if (Notification.isSupported()) new Notification({ title: 'Byte update ready ✦', body: `v${version} installs the next time Byte restarts. Right-click Byte → Restart to update.`, icon: path.join(root, 'assets', 'icon.png') }).show();
+  }, onAvailable: version => {
+    tray?.setToolTip(`Byte · v${version} is out, right-click to download`);
+    if (Notification.isSupported()) { const n = new Notification({ title: 'A new Byte is here ✦', body: `v${version} is out. Click to download it.`, icon: path.join(root, 'assets', 'icon.png') }); n.on('click', openDownload); n.show(); }
   } });
 }
 if (locked) {

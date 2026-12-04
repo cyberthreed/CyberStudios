@@ -109,3 +109,12 @@ test('talk and dance wake Byte, use the approved animation states, and expire', 
   b.tick(9001,.05,{...DEFAULTS,wander:false},area,size,{x:0,y:0});assert.equal(b.mode,'idle');
   b.action('catch-star',10000);assert.equal(b.mode,'play');
 });
+
+test('update check only offers genuinely newer versions', () => {
+  const { newer } = require('../src/lib/version.cjs');
+  assert.equal(newer('1.0.2', '1.0.1'), true);
+  assert.equal(newer('1.1.0', '1.0.9'), true);
+  assert.equal(newer('1.0.1', '1.0.1'), false);
+  assert.equal(newer('1.0.0', '1.0.1'), false);
+  assert.equal(newer('2.0', '1.9.9'), true);
+});

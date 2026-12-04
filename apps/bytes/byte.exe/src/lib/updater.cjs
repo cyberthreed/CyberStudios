@@ -1,12 +1,28 @@
 'use strict';
-// Auto-updates for installed Byte. Checks the CyberStudios update feed (a small latest.yml on GitHub Pages),
-// downloads new versions quietly, and installs them the next time Byte quits or when the user picks
-// "Restart to update". Nothing else is sent anywhere. Portable/dev copies and tests never check.
-const { app } = require('electron');
+// Auto-updates for installed Byte. Checks the CyberStudios update feed (a small latest.yml on GitHub Pages).
+//  Windows (Setup install): downloads new versions quietly and installs them when Byte quits or on "Restart to update".
+//  macOS: unsigned Mac apps can't replace themselves, so Byte shows "update available" and opens the download page.
+// Nothing else is sent anywhere. Portable/dev copies and tests never check.
+const { app, net, shell } = require('electron');
+const { newer } = require('./version.cjs');
+const FEED = 'https://cyberthreed.github.io/CyberStudios/updates/byte/latest.yml';
+const RELEASE = version => `https://github.com/cyberthreed/CyberStudios/releases/tag/byte-v${version}`;
 
-let ready = null;
-function startUpdates({ onReady } = {}) {
+let ready = null, available = null;
+function startUpdates({ onReady, onAvailable } = {}) {
   if (!app.isPackaged || process.env.BYTE_TEST_DATA || process.argv.includes('--no-updates')) return;
+  if (process.platform === 'darwin') {
+    const check = async () => {
+      try {
+        const text = await (await net.fetch(FEED, { cache: 'no-store' })).text();
+        const version = /^version:\s*([0-9.]+)/m.exec(text)?.[1];
+        if (version && newer(version, app.getVersion()) && version !== available) { available = version; onAvailable?.(version); }
+      } catch { /* offline: try again later */ }
+    };
+    setTimeout(check, 15000).unref(); setInterval(check, 6 * 60 * 60 * 1000).unref();
+    return;
+  }
+  if (process.platform !== 'win32' || process.env.PORTABLE_EXECUTABLE_DIR) return;
   let updater;
   try { ({ autoUpdater: updater } = require('electron-updater')); } catch { return; }
   updater.autoDownload = true;
@@ -19,8 +35,9 @@ function startUpdates({ onReady } = {}) {
   setInterval(check, 6 * 60 * 60 * 1000).unref();
 }
 const readyVersion = () => ready;
+const availableVersion = () => available;
 function restartToUpdate() {
-  if (!ready) return;
-  require('electron-updater').autoUpdater.quitAndInstall(true, true);
+  if (ready) require('electron-updater').autoUpdater.quitAndInstall(true, true);
 }
-module.exports = { startUpdates, readyVersion, restartToUpdate };
+function openDownload() { if (available) void shell.openExternal(RELEASE(available)); }
+module.exports = { startUpdates, readyVersion, availableVersion, restartToUpdate, openDownload };

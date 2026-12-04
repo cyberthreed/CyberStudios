@@ -12,7 +12,8 @@
     "test": "node --test tests/*.test.cjs",
     "test:desktop": "node scripts/desktop-smoke.cjs",
     "assets": "node scripts/make-placeholder.cjs",
-    "package:win": "node scripts/package.cjs"
+    "package:win": "node scripts/package.cjs",
+    "package:mac": "node scripts/package.cjs"
   },
   "engines": {
     "node": ">=22.16.0"
