@@ -3,15 +3,15 @@
 //   dist/Byte-Setup-<version>.exe   install once; later versions update themselves
 //   dist/Byte-<version>-Windows-x64.zip   portable copy (no auto-update)
 //   dist/latest.yml   update feed entry, published to site/updates/byte/ by the release step
-// On a Mac (GitHub Actions macos-latest) it builds the universal Mac app instead:
-//   dist/Byte-<version>-mac-universal.dmg and .zip
+// On a Mac (GitHub Actions macos-latest) it builds the Mac apps instead:
+//   dist/Byte-<version>-mac-arm64.dmg (Apple Silicon) and -mac-x64.dmg (Intel), plus zips
 const path = require('node:path');
 const builder = require('electron-builder');
 require('./make-icon.cjs').generateIcon();
 const root = path.join(__dirname, '..');
 builder.build({
   projectDir: root,
-  ...(process.platform === 'darwin' ? { mac: ['dmg:universal', 'zip:universal'] } : { win: ['nsis:x64', 'zip:x64'] }),
+  ...(process.platform === 'darwin' ? { mac: ['dmg:arm64', 'dmg:x64', 'zip:arm64', 'zip:x64'] } : { win: ['nsis:x64', 'zip:x64'] }),
   publish: 'never',
   config: {
     appId: 'com.cyberstudios.byte',

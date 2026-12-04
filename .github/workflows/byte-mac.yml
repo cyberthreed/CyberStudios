@@ -1,6 +1,6 @@
 name: Build Byte.exe for Mac
 
-# Every Byte release (tag byte-vX.Y.Z) also gets a universal macOS build (Apple Silicon + Intel).
+# Every Byte release (tag byte-vX.Y.Z) also gets macOS builds (Apple Silicon + Intel).
 on:
   release:
     types: [published]
@@ -35,4 +35,4 @@ jobs:
       - name: Attach the Mac app to the release
         run: |
           ls dist
-          gh release upload "$TAG" dist/Byte-*-mac-universal.dmg dist/Byte-*-mac-universal.zip --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" dist/Byte-*-mac-*.dmg dist/Byte-*-mac-*.zip --clobber --repo "$GITHUB_REPOSITORY"
