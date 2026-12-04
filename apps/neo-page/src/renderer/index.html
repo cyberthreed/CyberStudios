@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'self' about: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Neo-Page</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Neo-Page <span class="spark" aria-hidden="true">✦</span></h1>
+  <button id="update" class="lime" hidden></button>
+  <label>Template <select id="template"></select></label>
+  <button id="export" class="pink">Export .zip</button>
+  <output id="status" aria-live="polite"></output>
+</header>
+<div class="layout">
+  <aside>
+    <h2>Blocks</h2>
+    <div class="blocks" id="blocks"></div>
+    <h2>Effects</h2>
+    <div id="effects"></div>
+    <figure class="mascot"><img src="../content/stickers/byte-sit.png" alt=""><figcaption>Byte says: click a block to add it ♡</figcaption></figure>
+  </aside>
+  <main>
+    <h2>Live preview</h2>
+    <iframe id="preview" title="Live preview of your page" sandbox="allow-scripts"></iframe>
+    <h2 class="edit-title">Your blocks</h2>
+    <div id="edit" class="edit"></div>
+  </main>
+  <aside>
+    <h2>Properties</h2>
+    <label>Page title <input id="title" type="text" maxlength="80"></label>
+    <label>Page background <input type="color" id="bg"></label>
+    <label>Background pattern <select id="pattern"><option value="plain">Plain</option><option value="checker">Checkerboard</option><option value="stars">Stars</option><option value="halftone">Halftone dots</option><option value="sky">Glossy sky</option></select></label>
+    <label>Accent color <input type="color" id="accent"></label>
+    <label>Heading font <select id="font"><option>Courier New</option><option>Georgia</option><option>Verdana</option><option>Trebuchet MS</option><option>Impact</option><option>Arial Black</option></select></label>
+    <label>Marquee text <input id="marquee" type="text" maxlength="140"></label>
+    <label class="check"><input type="checkbox" id="badge" checked> Show the “made with Neo-Page” button</label>
+    <label class="check"><input type="checkbox" id="dark"> Dark preview</label>
+    <button id="reset" type="button">Start over from template</button>
+  </aside>
+</div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

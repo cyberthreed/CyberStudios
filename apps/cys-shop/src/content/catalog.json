@@ -1,0 +1,32 @@
+{
+  "items": [
+    { "id": "elsewhere-classic", "category": "Themes", "name": "Elsewhere Classic", "description": "Blue skies, glossy bubbles and the CyberSpace cursors. The Elsewhere desktop, on yours.", "includes": ["wallpaper:elsewhere-sky", "cursors:cyberspace"], "thumb": "elsewhere-sky.jpg", "accent": "#2f86f0" },
+    { "id": "glitter-night", "category": "Themes", "name": "Glitter Night", "description": "Glossy plum and hot pink against a midnight desktop, with the CyberSpace cursors.", "includes": ["wallpaper:orchid-after-hours", "cursors:cyberspace"], "thumb": "orchid-after-hours.jpg", "accent": "#ff3ea5" },
+    { "id": "elsewhere-sky", "category": "Wallpapers", "name": "Elsewhere Sky", "description": "The Elsewhere default: rolling hills, a rainbow and a world in a bubble.", "file": "elsewhere-sky.jpg", "thumb": "elsewhere-sky.jpg" },
+    { "id": "orchid-after-hours", "category": "Wallpapers", "name": "Orchid After Hours", "description": "Violet fading into a blue-black horizon.", "file": "orchid-after-hours.jpg", "thumb": "orchid-after-hours.jpg" },
+    { "id": "chrome-horizon", "category": "Wallpapers", "name": "Chrome Horizon", "description": "A cool silver glow over deep cyan.", "file": "chrome-horizon.jpg", "thumb": "chrome-horizon.jpg" },
+    { "id": "cyberspace", "category": "Cursors", "name": "CyberSpace", "description": "17 pastel cursors from the CyberStudios dreamspace: pointer, text, link, busy, resize and more.", "folder": "cyberspace", "thumb": "cyberspace-cursors.jpg", "os": ["Windows"] },
+    { "id": "cyber-cyan", "category": "Accents", "name": "Cyber Cyan", "description": "Electric cyan window chrome.", "accent": "#00e5ff", "previewOnly": true },
+    { "id": "acid-lime", "category": "Accents", "name": "Acid Lime", "description": "A sharp lime highlight for gray and black desktops.", "accent": "#c8ff2e", "previewOnly": true },
+    { "id": "bubblegum", "category": "Accents", "name": "Bubblegum", "description": "Hot pink, always.", "accent": "#ff3ea5", "previewOnly": true }
+  ],
+  "cursorRoles": {
+    "Arrow": "01_Normal_Select.cur",
+    "IBeam": "02_Text_Select.cur",
+    "Hand": "03_Link_Select.cur",
+    "Wait": "04_Busy.cur",
+    "SizeNS": "05_Vertical_Resize.cur",
+    "SizeWE": "06_Horizontal_Resize.cur",
+    "SizeNWSE": "07_Diagonal_Resize_1.cur",
+    "SizeNESW": "08_Diagonal_Resize_2.cur",
+    "SizeAll": "09_Move.cur",
+    "Help": "10_Help_Select.cur",
+    "No": "11_Unavailable.cur",
+    "AppStarting": "12_Working_in_Background.cur",
+    "UpArrow": "13_Alternate_Select.cur",
+    "Crosshair": "14_Precision_Select.cur",
+    "NWPen": "15_Pen.cur",
+    "Pin": "16_Location_Select.cur",
+    "Person": "17_Person_Select.cur"
+  }
+}
