@@ -1,0 +1,8 @@
+version: 1.0.0
+files:
+  - url: https://github.com/cyberthreed/CyberStudios/releases/download/cys-shop-v1.0.0/CysShop-Setup-1.0.0.exe
+    sha512: YQQwm93EZb90NQAchR3jutERmO8SmGBIwg+10XxDW7bYwPYEKkJ+zjjj36KqBqwoz5BA49mq1lxgTEU90W12Pg==
+    size: 122875698
+path: https://github.com/cyberthreed/CyberStudios/releases/download/cys-shop-v1.0.0/CysShop-Setup-1.0.0.exe
+sha512: YQQwm93EZb90NQAchR3jutERmO8SmGBIwg+10XxDW7bYwPYEKkJ+zjjj36KqBqwoz5BA49mq1lxgTEU90W12Pg==
+releaseDate: '2026-12-04T13:30:57.224Z'

@@ -1,0 +1,8 @@
+version: 1.0.0
+files:
+  - url: https://github.com/cyberthreed/CyberStudios/releases/download/neo-page-v1.0.0/NeoPage-Setup-1.0.0.exe
+    sha512: olQysoUCiIQ/k6p2tNjIxLHyxJOs23JHqFmFO9Ke5G+EGEAYqodnb5bXaK+UAZGY9NYp51/8iJhaXwajNv+X0g==
+    size: 121700380
+path: https://github.com/cyberthreed/CyberStudios/releases/download/neo-page-v1.0.0/NeoPage-Setup-1.0.0.exe
+sha512: olQysoUCiIQ/k6p2tNjIxLHyxJOs23JHqFmFO9Ke5G+EGEAYqodnb5bXaK+UAZGY9NYp51/8iJhaXwajNv+X0g==
+releaseDate: '2026-12-04T13:24:36.677Z'
