@@ -121,3 +121,6 @@ body { background: #2f8fe0 url("../assets/elsewhere-desktop.webp") center / cove
 .cards a, details { border-color: #b8dcf5; background: linear-gradient(#ffffffee, #eaf6ffdd); box-shadow: inset 0 1px 0 #fff; }
 .cards a:hover { border-color: var(--ea-aqua, #3fc4f0); box-shadow: 0 0 0 3px #3fc4f044; }
 @media (prefers-reduced-motion: reduce) { body { background-attachment: scroll; } }
+
+.actions a.download { font-size: 1.05rem; padding: .6rem 1.1rem; }
+.download-note { margin: .6rem 0 0; font-size: .88rem; opacity: .85; }
