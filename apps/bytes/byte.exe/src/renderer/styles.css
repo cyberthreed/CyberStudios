@@ -94,3 +94,12 @@ body[data-night="true"] .preferences-panel small,body[data-night="true"] .prefer
 body[data-night="true"] .preferences-panel select,body[data-night="true"] .preferences-panel output,body[data-night="true"] .preferences-badge { color:#e3c9f1; }
 body[data-night="true"] .preferences-jump { background:#694b82; color:#f0dcff; border-color:#a17aba; }
 @media(max-width:550px) { .app-header { display:grid; grid-template-columns:46px minmax(0,1fr); gap:12px; }.header-actions { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; width:100%; align-items:center; gap:8px; }.header-actions .header-badges { grid-column:1 / -1; justify-content:flex-start; }.header-actions .preferences-jump { min-height:36px; font-size:12px; }.header-actions .quit-button { min-height:36px; }.wordmark h1 { font-size:25px; }.wordmark p { max-width:none; font-size:8px; }.preferences-content { padding:14px; }.preferences-panel .windowbar h2 { font-size:13px; }.preferences-panel .setting-row small { font-size:10px; } }
+
+.toy-star[data-toy="worm"] { color:inherit; text-shadow:0 2px 3px #0003; font-size:30px; }
+
+/* Reggie extras: basking under the heat lamp, and a happy head bob. */
+body[data-basking="true"] .pet-button { background: radial-gradient(ellipse at 50% 40%, #ffd27a88, #ffb34733 45%, transparent 70%); border-radius: 50%; }
+body[data-basking="true"]::before { content: '💡'; position: absolute; top: 2px; left: 50%; transform: translateX(-50%) rotate(180deg); font-size: 18px; filter: drop-shadow(0 0 6px #ffcf5c); }
+body[data-bob="true"] .pet-button canvas { animation: head-bob .32s ease-in-out 4; }
+@keyframes head-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+body[data-reduced-motion="true"] .pet-button canvas { animation: none !important; }

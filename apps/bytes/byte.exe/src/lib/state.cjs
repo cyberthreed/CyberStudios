@@ -5,18 +5,22 @@ const { normalizeCare } = require('./care.cjs');
 
 const DEFAULTS = Object.freeze({
   followCursor: false, wander: true, reducedMotion: false,
-  alwaysOnTop: true, scale: 3, speed: 48, theme: 'haze', nightRoom: false, showPet: true
+  alwaysOnTop: true, scale: 3, speed: 48, theme: 'haze', nightRoom: false, showPet: true, pet: 'byte', heatLamp: false, friends: []
 });
+const PET_CHOICES = ['byte', 'reggie', 'neo'];
 const THEMES = ['haze', 'lagoon', 'peach'];
 function settingsPatch(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
   const patch = {};
-  for (const key of ['followCursor', 'wander', 'reducedMotion', 'alwaysOnTop', 'nightRoom', 'showPet']) {
+  for (const key of ['followCursor', 'wander', 'reducedMotion', 'alwaysOnTop', 'nightRoom', 'showPet', 'heatLamp']) {
     if (typeof value[key] === 'boolean') patch[key] = value[key];
   }
   if ([2, 3, 4].includes(value.scale)) patch.scale = value.scale;
   if (Number.isFinite(value.speed)) patch.speed = Math.round(Math.min(100, Math.max(20, value.speed)));
   if (THEMES.includes(value.theme)) patch.theme = value.theme;
+  if (PET_CHOICES.includes(value.pet)) patch.pet = value.pet;
+  // Friends: the other pets who are out on the desktop too.
+  if (Array.isArray(value.friends)) patch.friends = PET_CHOICES.filter(id => value.friends.includes(id));
   return patch;
 }
 function normalizeState(value) {
@@ -25,6 +29,17 @@ function normalizeState(value) {
   const p = value?.position;
   if (p && Number.isFinite(p.x) && Number.isFinite(p.y) && Math.abs(p.x) < 1e6 && Math.abs(p.y) < 1e6) {
     result.position = { x: Math.round(p.x), y: Math.round(p.y) };
+  }
+  // Reggie's rock: where it sits on the desktop, and whether he's resting on it.
+  const r = value?.rock;
+  result.rock = r && Number.isFinite(r.x) && Number.isFinite(r.y) && Math.abs(r.x) < 1e6 && Math.abs(r.y) < 1e6 ? { x: Math.round(r.x), y: Math.round(r.y) } : null;
+  result.onRock = value?.onRock === true;
+  result.settings.friends = result.settings.friends.filter(id => id !== result.settings.pet);
+  // Where each friend was last standing.
+  result.friendSpots = {};
+  for (const id of PET_CHOICES) {
+    const f = value?.friendSpots?.[id];
+    if (f && Number.isFinite(f.x) && Number.isFinite(f.y) && Math.abs(f.x) < 1e6 && Math.abs(f.y) < 1e6) result.friendSpots[id] = { x: Math.round(f.x), y: Math.round(f.y) };
   }
   return result;
 }
@@ -60,4 +75,4 @@ function createStore(directory, reportError = () => {}) {
     }
   };
 }
-module.exports = { DEFAULTS, settingsPatch, normalizeState, petSize, clampPosition, createStore };
+module.exports = { PET_CHOICES, DEFAULTS, settingsPatch, normalizeState, petSize, clampPosition, createStore };

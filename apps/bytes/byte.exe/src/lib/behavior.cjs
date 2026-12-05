@@ -7,7 +7,7 @@ class Behavior {
     this.position = { ...position };
     this.random = random;
     this.mode = 'idle'; this.facing = 1; this.sleeping = false;
-    this.until = 0; this.nextWander = 0; this.target = null;
+    this.until = 0; this.nextWander = 0; this.target = null; this.forcedTarget = null;
   }
   action(action, now) {
     this.target = null;
@@ -28,7 +28,10 @@ class Behavior {
     if (now < this.until) return;
     if (paused) { this.mode = 'idle'; this.target = null; return; }
     if (settings.reducedMotion) { this.mode = 'idle'; this.target = null; return; }
-    if (settings.followCursor) {
+    if (this.forcedTarget) {
+      // Somewhere specific to go (Reggie heading to his rock).
+      this.target = clampPosition(this.forcedTarget, size, area);
+    } else if (settings.followCursor) {
       const center = { x: this.position.x + size.width / 2, y: this.position.y + size.height / 2 };
       // Stop shy of the pointer, so Byte doesn't sit under your clicks.
       const distance = Math.hypot(cursor.x - center.x, cursor.y - center.y);

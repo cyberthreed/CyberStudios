@@ -247,7 +247,7 @@ async function main() {
     });
     await pet.evaluate(()=>window.byte.menu());
     const labels=await app.evaluate(()=>global.__byteMenu.map(item=>item.label).filter(Boolean));
-    for(const label of ['Feed a little snack','Time for a nap','Follow my cursor','Open Byte’s room','Quit Byte']) assert.ok(labels.includes(label));
+    for(const label of ['Feed a little snack','Time for a nap','Follow my cursor','Open Byte’s room','Companion','Quit Byte.exe']) assert.ok(labels.includes(label));
     await app.evaluate(()=>global.__byteMenu.find(item=>item.label==='Feed a little snack').click());
     await pet.waitForFunction(async ()=>(await window.byte.snapshot()).mode==='feed');
     await reopened.screenshot({path:path.join(results,'settings.png')});
@@ -290,4 +290,4 @@ async function main() {
     console.log('PASS: talk, dance, star game/cancellation/counter persistence, reduced motion, show/hide, taskbar desktop mode, cat controls, native X and full quit, original interactions, security, drag/follow, and restart persistence.');
   } finally { if(running) await running.app.close().catch(()=>{}); }
 }
-main().catch(error=>{console.error(error);process.exitCode=1;});
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{ try { fs.rmSync(profile,{recursive:true,force:true,maxRetries:5}); } catch {} });

@@ -1,7 +1,7 @@
 {
   "name": "cyberstudios-byte",
   "productName": "Byte Resident",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "private": true,
   "description": "A standalone, local-only desktop cat companion for Windows.",
   "author": "CyberStudios",

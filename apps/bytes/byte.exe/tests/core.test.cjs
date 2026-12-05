@@ -118,3 +118,16 @@ test('update check only offers genuinely newer versions', () => {
   assert.equal(newer('1.0.0', '1.0.1'), false);
   assert.equal(newer('2.0.0', '1.9.9'), true);
 });
+
+test('every companion has a valid sprite sheet, sayings and activity text', () => {
+  const { PETS } = require('../src/lib/pets.cjs');
+  const { validateManifest } = require('../src/lib/sprites.cjs');
+  const { settingsPatch } = require('../src/lib/state.cjs');
+  for (const [id, info] of Object.entries(PETS)) {
+    const m = validateManifest(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'assets', info.manifest), 'utf8')));
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'src', 'assets', m.image)), id + ' sheet');
+    assert.ok(info.sayings.length >= 3 && info.events.pet && info.bubbles.pet, id + ' text');
+    assert.deepEqual(settingsPatch({ pet: id }), { pet: id });
+  }
+  assert.deepEqual(settingsPatch({ pet: 'dragon-of-doom' }), {});
+});

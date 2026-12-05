@@ -1,0 +1,3 @@
+/* Reggie's rock: lines up exactly with the rock in his on-the-rock frames. Dragging moves the whole window. */
+.rock-body { -webkit-app-region: drag; cursor: grab; }
+.rock-spot img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }

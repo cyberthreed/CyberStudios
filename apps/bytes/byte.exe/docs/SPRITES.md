@@ -1,5 +1,7 @@
 # Customize the Byte sprite atlas
 
+The user approved the active artwork on November 4, 2026. Version 1.0.0 leaves its pixels unchanged. See [art notes](ART-NOTES.md).
+
 `src/assets/byte-reference-v2.png` is an RGBA PNG: **1024 × 1536 pixels**, arranged as **4 columns × 6 rows** of 256 × 256 cells. The same sheet animates the room cat and transparent desktop cat.
 
 | State | Frame indices |
@@ -17,7 +19,7 @@ Indices run left to right, then down. The manifest repeats the first idle frame 
 
 1. Export a transparent PNG or WebP sheet with equally sized cells. A self-contained SVG also works. Use no scripts, fonts, links, or external resources.
 2. Save it in `src/assets/` with a simple filename such as `byte-approved.png`. Letters, numbers, underscores, and hyphens are supported; subfolders and URLs are rejected.
-3. Edit `src/assets/sprites.json`: image filename, frameWidth/frameHeight, optional columns, facing, provenance, and animation indices.
+3. Edit `src/assets/sprites.json`: image filename, frameWidth/frameHeight, optional columns, facing, and animation indices.
 4. Keep all five original states: idle, walk, sleep, pet, feed. Play is optional and falls back to idle when missing. A state can reuse frames from another state.
 5. Restart, run tests, visually review all poses, and rebuild the Windows app.
 

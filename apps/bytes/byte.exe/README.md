@@ -4,7 +4,7 @@
 
 **A cozy, interactive desktop companion by CyberStudios.**
 
-`version 1.0.1` · `windows` · `macos` · `electron` · `made with ♡`
+`version 1.0.3` · `windows` · `macos` · `electron` · `made with ♡`
 
 ☁️　🎀　💿　🫧　✧　🐾
 
@@ -30,13 +30,13 @@ You can keep him in his cozy little room or let him explore your desktop while y
 
 ### ♡ ready to adopt?
 
-**Download:** `Byte-Setup-1.0.1.exe` *(recommended: updates itself!)*
+**Download:** `Byte-Setup-1.0.3.exe` *(recommended: updates itself!)*
 
-Find it in the [latest Byte release](https://github.com/cyberthreed/CyberStudios/releases/tag/byte-v1.0.1).
+Find it in the [latest Byte release](https://github.com/cyberthreed/CyberStudios/releases/tag/byte-v1.0.3).
 
 ### ✧ installation
 
-1. Download **Byte-Setup-1.0.1.exe** from the release assets.
+1. Download **Byte-Setup-1.0.3.exe** from the release assets.
 2. Double-click it. Byte installs just for you (no admin needed) and opens right away.
 3. Say hello to your newest desktop resident! 🐾
 
@@ -44,11 +44,11 @@ Find it in the [latest Byte release](https://github.com/cyberthreed/CyberStudios
 
 Installed Byte keeps himself up to date. Every few hours he quietly checks for a new version, downloads it in the background, and installs it the next time he restarts. When an update is ready you'll get a little notification. Right-click Byte → **Restart to update** to get it right away.
 
-> Already on **v1.0.0** (the ZIP version)? Install **Byte-Setup-1.0.1.exe** once. Your Byte keeps his friendship, care meters, and spot on your screen, and from then on updates arrive by themselves.
+> Already on **v1.0.0** (the ZIP version)? Install **Byte-Setup-1.0.3.exe** once. Your Byte keeps his friendship, care meters, and spot on your screen, and from then on updates arrive by themselves.
 
 ### 🍎 on a mac
 
-Download **Byte-1.0.1-mac-arm64.dmg** for Apple Silicon Macs (M1 and newer) or **Byte-1.0.1-mac-x64.dmg** for Intel Macs. Open it and drag Byte into **Applications**.
+Download **Byte-1.0.3-mac-arm64.dmg** for Apple Silicon Macs (M1 and newer) or **Byte-1.0.3-mac-x64.dmg** for Intel Macs. Open it and drag Byte into **Applications**.
 
 Byte isn't signed by Apple yet, so the first time you open him, **right-click Byte → Open → Open**. On newer macOS, if that doesn't show up, go to **System Settings → Privacy & Security** and click **Open Anyway**. After that he opens normally.
 
@@ -56,7 +56,7 @@ Mac Byte lets you know when a new version is out (a little notification + "Downl
 
 ### ✧ portable version
 
-Prefer no install? Download `Byte-1.0.1-Windows-x64.zip`, extract it into a normal writable folder, and open `Byte.exe`. The portable version doesn't update itself.
+Prefer no install? Download `Byte-1.0.3-Windows-x64.zip`, extract it into a normal writable folder, and open `Byte.exe`. The portable version doesn't update itself.
 
 **Please keep all extracted application files together.** Byte needs them to run properly.
 
@@ -85,6 +85,24 @@ The portable Windows build includes Electron, so there's no need to install Node
 Byte's care meters and friendship values save automatically.
 
 **And don't worry about leaving him alone.** His needs don't decay over time, and he'll never punish you for being away.
+
+---
+
+## 🐾 meet the family
+
+Byte isn't alone anymore! Pick your companion from the tabs at the top of the room, or right-click → **Companion**.
+
+| ♡ Pet | ✧ Who they are |
+|---|---|
+| 🐈‍⬛ **Byte** | The original starry cat. Thinks about Neo a lot. |
+| 🎧 **Neo** | Byte's girlfriend: a cream-and-pink cat with the best headphones. |
+| 🦎 **Reggie** | An orange bearded dragon. He has his own **rock** to bask on, a **heat lamp**, and loves a good **bug hunt**. |
+
+### ♡ friends out together
+
+Turn on **Out on the desktop too ♡** (in the room, or right-click → **Friends out too**) and the others join your main pet on the desktop. They wander, walk across your monitors to find each other, and say hi when they meet. Byte and Neo usually go looking for each other first. ♡
+
+Right-click a friend to pet, feed, play with or nap them, make them the main pet, or send them home. **Hang out** in the room gets everyone together right away.
 
 ---
 
