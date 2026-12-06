@@ -14,7 +14,7 @@
     // Short profile links: /CyberStudios/@handle (and /@handle/page) open that Elsewhere profile.
     (function () {
       var m = /\/@([a-z0-9_.]{3,30})(?:\/([a-z0-9-]{1,30}))?\/?$/i.exec(location.pathname)
-      if (m) location.replace('/CyberStudios/elsewhere/profile.html?u=' + encodeURIComponent(m[1].toLowerCase()) + (m[2] ? '&p=' + encodeURIComponent(m[2].toLowerCase()) : ''))
+      if (m) location.replace('https://elsewhereos.online/@' + encodeURIComponent(m[1].toLowerCase()) + (m[2] ? '/' + encodeURIComponent(m[2].toLowerCase()) : ''))
     })()
   </script>
 </head>
