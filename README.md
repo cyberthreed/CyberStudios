@@ -4,7 +4,8 @@
 
 [![Website](https://img.shields.io/badge/Website-CyberStudios%20Wiki-C6B6F3?style=for-the-badge)](https://cyberthreed.github.io/CyberStudios/)
 [![Discord](https://img.shields.io/badge/Discord-CyberSpace-AED8F5?style=for-the-badge&logo=discord&logoColor=202842)](https://cyberspacelink.carrd.co)
-[![Byte.exe](https://img.shields.io/badge/Byte.exe-v1.0.0-A8E8DC?style=for-the-badge)](https://cyberthreed.github.io/CyberStudios/byte/)
+[![Byte.exe](https://img.shields.io/badge/Byte.exe-v1.0.3-A8E8DC?style=for-the-badge)](https://cyberthreed.github.io/CyberStudios/byte/)
+[![Elsewhere Messenger](https://img.shields.io/badge/Elsewhere_Messenger-v0.2.73-C6B6F3?style=for-the-badge)](https://elsewhereos.online/messenger.html)
 [![Projects](https://img.shields.io/badge/Projects-10%2B-F4C8EA?style=for-the-badge)](https://cyberthreed.github.io/CyberStudios/projects/)
 
 ☁️　🎀　🖥️　🫧　💿　✧　🐈‍⬛
@@ -56,7 +57,10 @@ From adaptive gameplay systems and experimental software to virtual companions a
 
 | ♡ Project | ✧ Description | Status |
 |---|---|---|
-| 🐈‍⬛ **Byte.exe** | A tiny interactive virtual pet starring CyberStudios pixel-cat mascot. | **[Download byte!](https://cyberthreed.github.io/CyberStudios/byte/)** |
+| 🦋 **[Elsewhere Messenger](https://elsewhereos.online/messenger.html)** | A nostalgic chat app with glass skins you design yourself, Creative Studio, profiles, guestbooks, communities and a home feed. Windows, Mac and the web. | ✨ Beta v0.2.73 · **[Get it](https://elsewhereos.online/messenger.html)** · [Open on the web](https://elsewhereos.online/app/) |
+| 🐈‍⬛ **Byte.exe** | A tiny interactive virtual pet starring CyberStudios pixel-cat mascot, now with his friends Neo and Reggie. Windows & Mac. | **[Download byte!](https://cyberthreed.github.io/CyberStudios/byte/)** |
+| 🛍️ **Cy's Shop** | Wallpapers, CyberSpace cursors and themes for your real desktop, with one-click revert. Windows & Mac. | ✨ Released · [Get it](https://github.com/cyberthreed/CyberStudios/releases/tag/cys-shop-v1.0.0) |
+| 🌐 **Neo-Page** | Build a cute early-web page with blinkies, 88×31 buttons and Byte stickers. Windows & Mac. | ✨ Released · [Get it](https://github.com/cyberthreed/CyberStudios/releases/tag/neo-page-v1.0.0) |
 | 🩷 **Cybercore Cotton Candy** | Dreamy pastel VS Code customization presets in Soft and Vivid. | **[🌷 Theme collection](https://github.com/cyberthreed/CyberStudios/tree/main/themes)** |
 | 🍸 **[TipsyZois](https://cyberthreed.github.io/CyberStudios/projects/tipsyzois.html)** | From a first buzz to a messy morning after: five intoxication stages, drunk interactions, custom emotions, and serious stakes for your inZOI stories. | ✨ Released · [Nexus Mods](https://www.nexusmods.com/inzoi/mods/1691) |
 | ✧ **ASCII Apparition Exhibition** | A gallery of animated ASCII artworks, digital apparitions, and experiments made from characters and code. | ♡ [Explore the gallery](https://cyberthreed.github.io/CyberStudios/ascii-art/) |
@@ -107,9 +111,9 @@ Byte is CyberStudios' official mascot, a tiny black-and-purple pixel cat with gl
 
 He's the star of **Byte.exe**, CyberStudios' first released desktop companion! ♡
 
-Give him a home on your Windows desktop, play with him, keep him company, or let him wander around while you're coding, creating, and collecting far too many open tabs.
+Give him a home on your Windows or Mac desktop, play with him, keep him company, or let him wander around while you're coding, creating, and collecting far too many open tabs.
 
-**Byte.exe v1.0.0 is available now.** Your newest screen dweller is waiting to meet you. 🐾
+**Byte.exe v1.0.3 is available now**, and he brought friends: **Neo** and **Reggie** can join him on the desktop. Your newest screen dwellers are waiting to meet you. 🐾
 
 *Please do not feed the computer after midnight. Byte has questions.*
 
