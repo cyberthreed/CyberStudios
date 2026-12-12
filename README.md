@@ -5,7 +5,7 @@
 [![Website](https://img.shields.io/badge/Website-CyberStudios%20Wiki-C6B6F3?style=for-the-badge)](https://cyberthreed.github.io/CyberStudios/)
 [![Discord](https://img.shields.io/badge/Discord-CyberSpace-AED8F5?style=for-the-badge&logo=discord&logoColor=202842)](https://cyberspacelink.carrd.co)
 [![Byte.exe](https://img.shields.io/badge/Byte.exe-v1.0.3-A8E8DC?style=for-the-badge)](https://cyberthreed.github.io/CyberStudios/byte/)
-[![Elsewhere Messenger](https://img.shields.io/badge/Elsewhere_Messenger-v0.2.73-C6B6F3?style=for-the-badge)](https://elsewhereos.online/messenger.html)
+[![Elsewhere Messenger](https://img.shields.io/badge/Elsewhere_Messenger-v0.2.74-C6B6F3?style=for-the-badge)](https://elsewhereos.online/messenger.html)
 [![Projects](https://img.shields.io/badge/Projects-10%2B-F4C8EA?style=for-the-badge)](https://cyberthreed.github.io/CyberStudios/projects/)
 
 ☁️　🎀　🖥️　🫧　💿　✧　🐈‍⬛
@@ -57,7 +57,7 @@ From adaptive gameplay systems and experimental software to virtual companions a
 
 | ♡ Project | ✧ Description | Status |
 |---|---|---|
-| 🦋 **[Elsewhere Messenger](https://elsewhereos.online/messenger.html)** | A nostalgic chat app with glass skins you design yourself, Creative Studio, profiles, guestbooks, communities and a home feed. Windows, Mac and the web. | ✨ Beta v0.2.73 · **[Get it](https://elsewhereos.online/messenger.html)** · [Open on the web](https://elsewhereos.online/app/) |
+| 🦋 **[Elsewhere Messenger](https://elsewhereos.online/messenger.html)** | A nostalgic chat app with glass skins you design yourself, Creative Studio, profiles, guestbooks, communities and a home feed. Windows, Mac and the web. | ✨ Beta v0.2.74 · **[Get it](https://elsewhereos.online/messenger.html)** · [Open on the web](https://elsewhereos.online/app/) |
 | 🐈‍⬛ **Byte.exe** | A tiny interactive virtual pet starring CyberStudios pixel-cat mascot, now with his friends Neo and Reggie. Windows & Mac. | **[Download byte!](https://cyberthreed.github.io/CyberStudios/byte/)** |
 | 🛍️ **Cy's Shop** | Wallpapers, CyberSpace cursors and themes for your real desktop, with one-click revert. Windows & Mac. | ✨ Released · [Get it](https://github.com/cyberthreed/CyberStudios/releases/tag/cys-shop-v1.0.0) |
 | 🌐 **Neo-Page** | Build a cute early-web page with blinkies, 88×31 buttons and Byte stickers. Windows & Mac. | ✨ Released · [Get it](https://github.com/cyberthreed/CyberStudios/releases/tag/neo-page-v1.0.0) |
