@@ -88,21 +88,10 @@ html[data-theme="aero"] {
 }
 html[data-theme="aero"] body {
   color: var(--ink);
-  background:
-    radial-gradient(ellipse 30% 9% at 16% 13%, #ffffffe6 0 40%, transparent 72%),
-    radial-gradient(ellipse 22% 7% at 30% 18%, #ffffffb8 0 40%, transparent 72%),
-    radial-gradient(ellipse 28% 8% at 74% 10%, #ffffffd9 0 40%, transparent 72%),
-    radial-gradient(ellipse 18% 6% at 88% 22%, #ffffffa6 0 40%, transparent 72%),
-    radial-gradient(circle at 8% 46%, transparent 0 13px, #ffffff8c 14px 16px, transparent 17px),
-    radial-gradient(circle at 93% 38%, transparent 0 9px, #ffffff80 10px 11.5px, transparent 12.5px),
-    radial-gradient(circle at 90% 58%, transparent 0 17px, #ffffff70 18px 20px, transparent 21px),
-    radial-gradient(circle at 5% 70%, transparent 0 7px, #ffffff80 8px 9.5px, transparent 10.5px),
-    radial-gradient(ellipse 75% 22% at 18% 102%, #8fd85f 0 62%, #6cc243 74%, transparent 75%),
-    radial-gradient(ellipse 85% 26% at 88% 106%, #74cc4c 0 62%, #4fae36 74%, transparent 75%),
-    repeating-conic-gradient(from 190deg at 12% -8%, #ffffff14 0 5deg, transparent 5deg 13deg),
-    var(--wallpaper);
-  background-attachment: fixed;
+  /* The Elsewhaero desktop wallpaper (same as elsewhereos.online); the sky gradient shows while it loads. */
+  background: #7cc9f3 url("elsewhere-desktop.webp") center / cover no-repeat fixed;
 }
+@media (prefers-reduced-motion: reduce) { html[data-theme="aero"] body { background-attachment: scroll; } }
 html[data-theme="aero"] .panel {
   background: #f4fbff;
   border-color: #ffffffe6;
