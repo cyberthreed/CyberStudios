@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-17T13:18:11.801Z",
+  "updated_at": "2026-12-18T09:45:18.862Z",
   "sites": {
     "tumblr": {
       "available": true,
@@ -9,8 +9,8 @@
     },
     "byte": {
       "available": true,
-      "count": "27",
-      "updated_at": "2026-12-14T01:58:20.397Z"
+      "count": "28",
+      "updated_at": "2026-12-18T09:45:18.862Z"
     },
     "wiki": {
       "available": true,
